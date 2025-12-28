@@ -1,0 +1,29 @@
+# Logs and temp files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Node modules (if you add any)
+node_modules/
+
+# IDE specific
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Extension packaging
+*.zip
+*.crx
+*.pem
+
+# Test files
+TEST_MANUAL.js
+DEBUG_SCANNER.md
+GUIDE_TEST_SCANNER.md
+TESTING.md
+
+# OS specific
+.DS_Store
+desktop.ini

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp Focus - Paramètres</title>
+  <link rel="stylesheet" href="../styles/global.css">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="settings-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="logo-icon">🎯</span>
+        <h2>WhatsApp Focus</h2>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="#dashboard" class="nav-item active" data-section="dashboard">
+          <span>📊</span> Dashboard
+        </a>
+        <a href="#contacts" class="nav-item" data-section="contacts">
+          <span>👥</span> Contacts
+        </a>
+        <a href="#vip" class="nav-item" data-section="vip">
+          <span>💎</span> Mode VIP
+        </a>
+        <a href="#notifications" class="nav-item" data-section="notifications">
+          <span>🔔</span> Notifications
+        </a>
+        <a href="#status" class="nav-item" data-section="status">
+          <span>👁️</span> Statuts
+        </a>
+        <a href="#gamification" class="nav-item" data-section="gamification">
+          <span>🏆</span> Gamification
+        </a>
+        <a href="#security" class="nav-item" data-section="security">
+          <span>🔐</span> Sécurité
+        </a>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="version">v1.0.0</div>
+        <div style="font-size: 11px; opacity: 0.7; margin-top: 8px; text-align: center;">
+          Créé avec ❤️ par<br>Christ APETOGBO
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Password Lock Screen (shown when locked) -->
+      <div class="password-lock" id="passwordLock" style="display: none;">
+        <div class="lock-container">
+          <span class="lock-icon">🔒</span>
+          <h2>Paramètres Verrouillés</h2>
+          <p>Entrez votre mot de passe pour accéder aux paramètres</p>
+          
+          <form id="unlockForm">
+            <input type="password" id="unlockPassword" placeholder="Mot de passe" required>
+            <button type="submit" class="btn btn-primary">Déverrouiller</button>
+          </form>
+          
+          <div class="error-message" id="unlockError"></div>
+        </div>
+      </div>
+
+      <!-- Dashboard Section -->
+      <section id="dashboard" class="content-section active">
+        <h1>📊 Dashboard</h1>
+        
+        <!-- Stats Overview -->
+        <div class="stats-grid">
+          <div class="stat-card card-glass">
+            <div class="stat-header">
+              <span class="stat-icon">⏱️</span>
+              <h3>Temps Aujourd'hui</h3>
+            </div>
+            <div class="stat-value" id="dashTimeToday">0 min</div>
+            <div class="stat-trend" id="dashTimeTrend">--</div>
+          </div>
+          
+          <div class="stat-card card-glass">
+            <div class="stat-header">
+              <span class="stat-icon">🎯</span>
+              <h3>Score Productivité</h3>
+            </div>
+            <div class="stat-value" id="dashProductivityScore">100</div>
+            <div class="progress">
+              <div class="progress-bar" id="dashProductivityBar" style="width: 100%"></div>
+            </div>
+          </div>
+          
+          <div class="stat-card card-glass">
+            <div class="stat-header">
+              <span class="stat-icon">🔥</span>
+              <h3>Série Actuelle</h3>
+            </div>
+            <div class="stat-value" id="dashStreak">0 jours</div>
+            <div class="stat-trend">Continue! 💪</div>
+          </div>
+          
+          <div class="stat-card card-glass">
+            <div class="stat-header">
+              <span class="stat-icon">⭐</span>
+              <h3>Points Totaux</h3>
+            </div>
+            <div class="stat-value" id="dashPoints">0</div>
+            <div class="stat-trend" id="dashLevel">Niveau 1</div>
+          </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-grid">
+          <div class="chart-card card">
+            <h3>Temps Passé (7 derniers jours)</h3>
+            <canvas id="timeChart"></canvas>
+          </div>
+          
+          <div class="chart-card card">
+            <h3>Conversations Bloquées</h3>
+            <div class="big-number" id="blockedCount">0</div>
+            <p class="chart-description">Conversations filtrées cette semaine</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contacts Section -->
+      <section id="contacts" class="content-section">
+        <h1>👥 Gestion des Contacts</h1>
+        
+        <div class="controls-bar">
+          <button class="btn btn-primary" id="refreshContactsBtn">
+            <span>🔄</span> Scanner Contacts
+          </button>
+          <input type="text" id="contactSearchInput" placeholder="Rechercher un contact..." class="search-input">
+        </div>
+
+        <div class="contact-tabs">
+          <button class="tab-btn active" data-tab="all">Tous</button>
+          <button class="tab-btn" data-tab="whitelist">Whitelist</button>
+          <button class="tab-btn" data-tab="blacklist">Blacklist</button>
+        </div>
+
+        <div class="contact-list" id="contactList">
+          <!-- Contacts will be dynamically added here -->
+        </div>
+      </section>
+
+      <!-- VIP Section -->
+      <section id="vip" class="content-section">
+        <h1>💎 Mode VIP</h1>
+        
+        <div class="card">
+          <p class="section-description">
+            En mode VIP, seuls les contacts sélectionnés seront visibles. Parfait pour les moments où vous devez être concentré mais rester joignable pour les urgences.
+          </p>
+          
+          <div class="control-item">
+            <div class="control-info">
+              <h3>Activer le Mode VIP</h3>
+              <p>Uniquement les contacts VIP seront visibles</p>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="vipModeEnabled">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <h3>Contacts VIP</h3>
+        <div class="vip-list" id="vipList">
+          <!-- VIP contacts will be listed here -->
+        </div>
+      </section>
+
+      <!-- Notifications Section -->
+      <section id="notifications" class="content-section">
+        <h1>🔔 Contrôle des Notifications</h1>
+        
+        <div class="card">
+          <div class="control-item">
+            <div class="control-info">
+              <h3>Notifications Visuelles</h3>
+              <p>Masquer les badges et compteurs de notifications</p>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="visualNotifications" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="control-item">
+            <div class="control-info">
+              <h3>Notifications Sonores</h3>
+              <p>Désactiver les sons de notification</p>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="soundNotifications" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <h3>Planification des Notifications</h3>
+        <div class="card">
+          <p>Désactiver automatiquement les notifications pendant certaines plages horaires</p>
+          
+          <div id="notificationSchedules">
+            <!-- Schedules will be added here -->
+          </div>
+          
+          <button class="btn btn-ghost" id="addNotificationSchedule">
+            <span>+</span> Ajouter une plage horaire
+          </button>
+        </div>
+      </section>
+
+      <!-- Status Section -->
+      <section id="status" class="content-section">
+        <h1>👁️ Masquage des Statuts</h1>
+        
+        <div class="card">
+          <div class="control-item">
+            <div class="control-info">
+              <h3>Masquer les Statuts</h3>
+              <p>Cacher complètement la section statuts de WhatsApp</p>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="statusHidingEnabled">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <h3>Planification du Masquage</h3>
+        <div class="card">
+          <p>Masquer automatiquement les statuts pendant certaines plages horaires</p>
+          
+          <div id="statusSchedules">
+            <!-- Schedules will be added here -->
+          </div>
+          
+          <button class="btn btn-ghost" id="addStatusSchedule">
+            <span>+</span> Ajouter une plage horaire
+          </button>
+        </div>
+
+        <h3>Masquage Temporaire</h3>
+        <div class="card">
+          <label for="statusDuration">Masquer les statuts pendant (minutes):</label>
+          <input type="number" id="statusDuration" min="0" placeholder="Ex: 120">
+          <button class="btn btn-primary" id="startStatusTimer">Démarrer</button>
+        </div>
+      </section>
+
+      <!-- Gamification Section -->
+      <section id="gamification" class="content-section">
+        <h1>🏆 Gamification & Objectifs</h1>
+        
+        <!-- Level Progress -->
+        <div class="card level-card">
+          <div class="level-header">
+            <h2 id="currentLevel">Niveau 1</h2>
+            <span class="level-badge" id="pointsBadge">0 points</span>
+          </div>
+          <div class="progress-container">
+            <div class="progress">
+              <div class="progress-bar animate-glow" id="levelProgress" style="width: 0%"></div>
+            </div>
+            <p class="progress-text" id="progressText">0 / 10 points</p>
+          </div>
+        </div>
+
+        <!-- Daily Goal -->
+        <div class="card">
+          <h3>Objectif Quotidien</h3>
+          <p>Limite de temps maximum sur WhatsApp par jour</p>
+          <div class="goal-input">
+            <input type="number" id="dailyGoalInput" min="5" max="480" value="30">
+            <span>minutes</span>
+            <button class="btn btn-primary" id="saveDailyGoal">Sauvegarder</button>
+          </div>
+        </div>
+
+        <!-- Achievements -->
+        <h3>Achievements</h3>
+        <div class="achievements-grid" id="achievementsGrid">
+          <!-- Achievements will be dynamically added -->
+        </div>
+      </section>
+
+      <!-- Security Section -->
+      <section id="security" class="content-section">
+        <h1>🔐 Sécurité</h1>
+        
+        <div class="card">
+          <h3>Protection par Mot de Passe</h3>
+          <p class="section-description">
+            Protégez vos paramètres avec un mot de passe pour éviter les modifications non autorisées.
+          </p>
+          
+          <div class="control-item">
+            <div class="control-info">
+              <h3>Protection Activée</h3>
+              <p id="protectionStatus">Aucune protection</p>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="passwordProtection">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div id="passwordSetup" style="display: none;">
+            <h4>Définir un Mot de Passe</h4>
+            <form id="passwordForm">
+              <input type="password" id="newPassword" placeholder="Nouveau mot de passe" required>
+              <input type="password" id="confirmPassword" placeholder="Confirmer le mot de passe" required>
+              <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </form>
+            <div class="error-message" id="passwordError"></div>
+          </div>
+
+          <div id="passwordRemove" style="display: none;">
+            <button class="btn btn-danger" id="removePasswordBtn">Retirer la Protection</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Réinitialisation</h3>
+          <p>Réinitialiser toutes les données de l'extension</p>
+          <button class="btn btn-danger" id="resetAllBtn">
+            <span>⚠️</span> Réinitialiser Tout
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal for confirmations -->
+  <div class="modal" id="confirmModal">
+    <div class="modal-content card">
+      <h3 id="modalTitle">Confirmer</h3>
+      <p id="modalMessage"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modalCancel">Annuler</button>
+        <button class="btn btn-danger" id="modalConfirm">Confirmer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Utility Scripts -->
+  <script src="../utils/storage.js"></script>
+  <script src="../utils/scheduler.js"></script>
+  <script src="../utils/password.js"></script>
+  
+  <!-- Chart.js -->
+  <script src="../libs/chart.min.js"></script>
+  
+  <!-- Settings Script -->
+  <script src="settings.js"></script>
+</body>
+</html>

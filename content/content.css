@@ -1,0 +1,52 @@
+/**
+ * Content Script Styles
+ * Additional styling for WhatsApp Focus features
+ */
+
+/* Hidden elements by extension */
+[data-whatsapp-focus-hidden="true"] {
+  display: none !important;
+}
+
+[data-whatsapp-focus-status-hidden="true"] {
+  display: none !important;
+}
+
+/* Focus mode indicator */
+.whatsapp-focus-badge {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.3);
+  z-index: 9999;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* VIP mode indicator */
+.whatsapp-focus-vip-badge {
+  background: linear-gradient(135deg, #9333EA, #6B21A8);
+  box-shadow: 0 4px 16px rgba(147, 51, 234, 0.3);
+}
+
+/* Smooth transitions for chat hiding */
+[data-testid="chat"],
+[data-testid="cell-frame-container"] {
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+}

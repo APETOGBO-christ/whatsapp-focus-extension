@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp Focus</title>
+  <link rel="stylesheet" href="../styles/global.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <div class="popup-header">
+      <div class="logo">
+        <span class="logo-icon">🎯</span>
+        <h1>WhatsApp Focus</h1>
+      </div>
+      <div class="level-badge" id="levelBadge">
+        <span id="levelText">Niveau 1</span>
+      </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="quick-stats">
+      <div class="stat-item">
+        <span class="stat-icon">⏱️</span>
+        <div class="stat-content">
+          <span class="stat-value" id="timeToday">0 min</span>
+          <span class="stat-label">Aujourd'hui</span>
+        </div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">🔥</span>
+        <div class="stat-content">
+          <span class="stat-value" id="currentStreak">0</span>
+          <span class="stat-label">Jours</span>
+        </div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">⭐</span>
+        <div class="stat-content">
+          <span class="stat-value" id="totalPoints">0</span>
+          <span class="stat-label">Points</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Controls -->
+    <div class="quick-controls">
+      <div class="control-item">
+        <div class="control-info">
+          <span class="control-icon">🎯</span>
+          <div>
+            <div class="control-title">Mode Focus</div>
+            <div class="control-description">Bloquer les distractions</div>
+          </div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="focusModeToggle">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="control-item">
+        <div class="control-info">
+          <span class="control-icon">💎</span>
+          <div>
+            <div class="control-title">Mode VIP</div>
+            <div class="control-description">Uniquement les contacts importants</div>
+          </div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="vipModeToggle">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="control-item">
+        <div class="control-info">
+          <span class="control-icon">👁️</span>
+          <div>
+            <div class="control-title">Masquer Statuts</div>
+            <div class="control-description">Cacher la section statuts</div>
+          </div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="statusHidingToggle">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="control-item">
+        <div class="control-info">
+          <span class="control-icon">🔔</span>
+          <div>
+            <div class="control-title">Notifications</div>
+            <div class="control-description">Contrôle des alertes</div>
+          </div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="notificationsToggle" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="level-progress">
+      <div class="progress-header">
+        <span class="progress-label">Progrès niveau suivant</span>
+        <span class="progress-percentage" id="levelPercentage">0%</span>
+      </div>
+      <div class="progress">
+        <div class="progress-bar" id="levelProgressBar" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Footer Actions -->
+    <div class="popup-footer">
+      <button class="btn btn-ghost" id="settingsBtn">
+        <span>⚙️</span>
+        Paramètres
+      </button>
+      <button class="btn btn-primary" id="refreshBtn">
+        <span>🔄</span>
+        Actualiser
+      </button>
+    </div>
+    
+    <!-- Footer -->
+    <div style="text-align: center; padding: 12px; font-size: 11px; opacity: 0.6; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 8px;">
+      Créé avec ❤️ par Christ APETOGBO
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-overlay" id="loadingOverlay">
+      <div class="spinner"></div>
+    </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
